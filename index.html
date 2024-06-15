@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10151b">
+  <title>Signal / Crypto Market Analysis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">S</span><span>SIGNAL<span class="brand-sub">MARKET INTELLIGENCE</span></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <a class="nav-item active" href="#overview"><span>◫</span> Market overview</a>
+      <a class="nav-item" href="#chart"><span>⌁</span> Price analysis</a>
+      <a class="nav-item" href="#indicators"><span>◷</span> Indicators</a>
+      <div class="side-bottom"><span class="status-dot"></span><span id="connection-label">DEMO DATA</span><p>Market data is for research purposes only.</p></div>
+    </aside>
+
+    <main class="main-content" id="overview">
+      <header class="topbar"><div><span class="eyebrow">MARKET DASHBOARD</span><h1>Crypto analysis</h1></div><div class="top-actions"><span class="live-label"><i></i> <span id="market-state">DEMO MODE</span></span><button id="refresh" class="icon-button" aria-label="Refresh market data" title="Refresh">↻</button></div></header>
+      <section class="controls"><div class="asset-picker"><span class="coin-icon" id="coin-icon">₿</span><div><label for="asset">ASSET</label><select id="asset"><option value="BTCUSDT">Bitcoin / USDT</option><option value="ETHUSDT">Ethereum / USDT</option><option value="SOLUSDT">Solana / USDT</option><option value="BNBUSDT">BNB / USDT</option></select></div></div><div class="range-picker" aria-label="Chart time range"><button data-interval="1h">1H</button><button data-interval="4h">4H</button><button class="selected" data-interval="1d">1D</button><button data-interval="1w">1W</button></div><span class="updated">Updated <b id="updated-at">—</b></span></section>
+
+      <section class="metrics" aria-label="Market metrics">
+        <article class="metric-card"><div class="metric-heading">LAST PRICE <span class="metric-icon">↗</span></div><strong id="price">—</strong><span class="metric-note" id="price-note">Selected market</span></article>
+        <article class="metric-card"><div class="metric-heading">24H CHANGE <span class="metric-icon">%</span></div><strong id="change">—</strong><span class="metric-note">Price movement</span></article>
+        <article class="metric-card"><div class="metric-heading">24H HIGH <span class="metric-icon">⌃</span></div><strong id="high">—</strong><span class="metric-note">Session range</span></article>
+        <article class="metric-card"><div class="metric-heading">24H VOLUME <span class="metric-icon">▤</span></div><strong id="volume">—</strong><span class="metric-note">Quote volume</span></article>
+      </section>
+
+      <section class="panel chart-panel" id="chart"><div class="panel-head"><div><span class="eyebrow">PRICE HISTORY</span><h2 id="chart-title">Bitcoin <span>·</span> 1 day</h2></div><div class="legend"><span><i class="legend-price"></i>Price</span><span><i class="legend-ema"></i>EMA 20</span></div></div><div class="chart-wrap"><canvas id="price-chart" aria-label="Price history line chart"></canvas><div id="chart-tooltip" class="tooltip"></div></div><div class="chart-footer"><span>Source: Binance public market data</span><span id="chart-range">—</span></div></section>
+
+      <section class="analysis-grid" id="indicators">
+        <article class="panel indicator-panel"><div class="panel-head"><div><span class="eyebrow">MOMENTUM</span><h2>RSI <span>(14)</span></h2></div><span class="badge neutral" id="rsi-badge">NEUTRAL</span></div><div class="rsi-value"><strong id="rsi-value">—</strong><span>Relative Strength Index</span></div><div class="rsi-track"><span class="rsi-marker" id="rsi-marker"></span></div><div class="scale"><span>0 · Oversold</span><span>50</span><span>100 · Overbought</span></div><p class="indicator-copy">RSI compares recent gains and losses. Readings below 30 are commonly considered oversold; above 70, overbought.</p></article>
+        <article class="panel trend-panel"><div class="panel-head"><div><span class="eyebrow">TREND</span><h2>Moving averages</h2></div><span class="badge neutral" id="trend-badge">—</span></div><div class="ma-row"><span>EMA 20</span><strong id="ema20">—</strong></div><div class="ma-row"><span>SMA 50</span><strong id="sma50">—</strong></div><div class="trend-summary" id="trend-summary">Loading market analysis…</div></article>
+      </section>
+      <footer>Signal is an educational analysis dashboard. Indicators are historical calculations and are not investment advice.</footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
