@@ -1,7 +1,7 @@
 const $ = (id) => document.getElementById(id);
 const state = { symbol: 'BTCUSDT', interval: '1d', candles: [], ticker: null, demo: true };
 const names = { BTCUSDT: 'Bitcoin', ETHUSDT: 'Ethereum', SOLUSDT: 'Solana', BNBUSDT: 'BNB' };
-const intervalConfig = { '1h': { api: '5m', step: 12, count: 48, label: '1 hour' }, '4h': { api: '15m', step: 16, count: 48, label: '4 hours' }, '1d': { api: '1h', step: 24, count: 30, label: '1 day' }, '1w': { api: '4h', step: 42, count: 28, label: '1 week' } };
+const intervalConfig = { '1h': { api: '1m', count: 60, label: '1 hour' }, '4h': { api: '5m', count: 48, label: '4 hours' }, '1d': { api: '15m', count: 96, label: '1 day' }, '1w': { api: '1h', count: 168, label: '1 week' } };
 const seedPrices = { BTCUSDT: 67428.15, ETHUSDT: 3521.42, SOLUSDT: 178.36, BNBUSDT: 592.81 };
 
 function makeDemo() {
@@ -26,7 +26,7 @@ async function loadMarket() {
     const config = intervalConfig[state.interval];
     const [tickerResponse, candlesResponse] = await Promise.all([
       fetch(`https://api.binance.com/api/v3/ticker/24hr?symbol=${state.symbol}`),
-      fetch(`https://api.binance.com/api/v3/klines?symbol=${state.symbol}&interval=${config.api}&limit=100`)
+      fetch(`https://api.binance.com/api/v3/klines?symbol=${state.symbol}&interval=${config.api}&limit=${config.count}`)
     ]);
     if (!tickerResponse.ok || !candlesResponse.ok) throw new Error('Market data unavailable');
     const [ticker, rows] = await Promise.all([tickerResponse.json(), candlesResponse.json()]);
@@ -97,8 +97,7 @@ function drawChart() {
   canvas.width = box.width * ratio; canvas.height = box.height * ratio; ctx.scale(ratio, ratio);
   const W = box.width, H = box.height, pad = { l: 8, r: 66, t: 12, b: 24 };
   const count = intervalConfig[state.interval].count;
-  const step = intervalConfig[state.interval].step;
-  const candles = state.candles.filter((_, i) => i % step === 0).slice(-count);
+  const candles = state.candles.slice(-count);
   if (candles.length < 2) candles.push(...state.candles.slice(-2));
   const min = Math.min(...candles.map(c => c.low)), max = Math.max(...candles.map(c => c.high)), range = max - min || 1;
   const x = i => pad.l + i * (W - pad.l - pad.r) / (candles.length - 1);
