@@ -30,3 +30,5 @@ RSI uses the last 14 close-to-close changes. EMA 20 and SMA 50 are calculated fr
 ## Disclaimer
 
 For education and research only. Cryptocurrency markets are volatile; this dashboard does not provide financial advice or recommendations.
+
+![crypto-analysis preview](preview.svg)
