@@ -1,5 +1,12 @@
 const $ = (id) => document.getElementById(id);
-const state = { symbol: 'BTCUSDT', interval: '1d', candles: [], ticker: null, demo: true };
+const state = {
+  symbol: 'BTCUSDT',
+  interval: '1d',
+  candles: [],
+  ticker: null,
+  demo: true,
+  requestId: 0
+};
 const names = { BTCUSDT: 'Bitcoin', ETHUSDT: 'Ethereum', SOLUSDT: 'Solana', BNBUSDT: 'BNB' };
 const intervalConfig = { '1h': { api: '1m', count: 60, label: '1 hour' }, '4h': { api: '5m', count: 48, label: '4 hours' }, '1d': { api: '15m', count: 96, label: '1 day' }, '1w': { api: '1h', count: 168, label: '1 week' } };
 const seedPrices = { BTCUSDT: 67428.15, ETHUSDT: 3521.42, SOLUSDT: 178.36, BNBUSDT: 592.81 };
@@ -21,6 +28,7 @@ function makeDemo() {
 }
 
 async function loadMarket() {
+  const requestId = ++state.requestId;
   $('market-state').textContent = 'LOADING';
   try {
     const config = intervalConfig[state.interval];
@@ -30,11 +38,13 @@ async function loadMarket() {
     ]);
     if (!tickerResponse.ok || !candlesResponse.ok) throw new Error('Market data unavailable');
     const [ticker, rows] = await Promise.all([tickerResponse.json(), candlesResponse.json()]);
+    if (requestId !== state.requestId) return;
     state.ticker = ticker;
     state.candles = rows.map(row => ({ time: row[0], open: +row[1], high: +row[2], low: +row[3], close: +row[4], volume: +row[7] }));
     state.demo = false;
     render();
   } catch (error) {
+    if (requestId !== state.requestId) return;
     makeDemo();
     $('market-state').textContent = 'DEMO MODE';
     $('connection-label').textContent = 'DEMO DATA';
